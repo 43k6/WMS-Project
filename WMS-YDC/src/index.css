@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ERP Inventory Management Design System */
+@layer base {
+  :root {
+    /* Light Mode - Professional Enterprise Theme */
+    --background: 210 20% 97%; /* #F4F6F8 */
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Primary - Professional Blue */
+    --primary: 210 79% 46%; /* #1976D2 */
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Subtle Gray Blue */
+    --secondary: 210 18% 93%;
+    --secondary-foreground: 222 47% 11%;
+    
+    /* Muted - Light backgrounds */
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Accent - Teal for highlights */
+    --accent: 187 71% 40%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Success - Green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Destructive - Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 210 79% 46%;
+    
+    --radius: 0.5rem;
+    
+    /* Sidebar - Clean white */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 210 79% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 210 79% 46%;
+    
+    /* Custom ERP tokens */
+    --navbar-height: 64px;
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 72px;
+    --footer-height: 48px;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 79% 46%) 0%, hsl(210 79% 36%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -2px hsl(222 47% 11% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -4px hsl(222 47% 11% / 0.1);
+    --shadow-navbar: 0 1px 3px 0 hsl(222 47% 11% / 0.1);
+    --shadow-sidebar: 2px 0 8px hsl(222 47% 11% / 0.08);
+    --shadow-card: 0 2px 8px hsl(222 47% 11% / 0.08);
+  }
+
+  .dark {
+    /* Dark Mode - Deep Navy/Black Enterprise Theme */
+    --background: 0 0% 7%; /* #121212 */
+    --foreground: 210 40% 98%;
+    
+    --card: 220 20% 10%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary - Brighter Blue for dark mode */
+    --primary: 210 79% 56%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Dark gray */
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 210 40% 98%;
+    
+    /* Muted - Dark backgrounds */
+    --muted: 220 20% 15%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Accent - Teal */
+    --accent: 187 71% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Success */
+    --success: 142 71% 50%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning */
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 0%;
+    
+    /* Destructive */
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 210 40% 98%;
+    
+    /* Borders & Inputs */
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 210 79% 56%;
+    
+    /* Sidebar */
+    --sidebar-background: 220 20% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 79% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 210 79% 56%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 79% 56%) 0%, hsl(210 79% 46%) 100%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(220 20% 9%) 0%, hsl(220 20% 7%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
+    --shadow-navbar: 0 1px 3px 0 hsl(0 0% 0% / 0.3);
+    --shadow-sidebar: 2px 0 8px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.3);
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    --sidebar-shadow: -2px 0 8px hsl(222 47% 11% / 0.08);
+  }
+
+  .dark[dir="rtl"] {
+    --sidebar-shadow: -2px 0 8px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Typography - Language-based font switching */
+  body:lang(ar),
+  [lang="ar"] {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  body:lang(en),
+  [lang="en"],
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Card variants */
+  .card-elevated {
+    @apply bg-card rounded-lg border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-interactive {
+    @apply card-elevated transition-all duration-200 hover:border-primary/30;
+    &:hover {
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  /* Data Grid styles */
+  .data-grid {
+    @apply w-full border border-border rounded-lg overflow-hidden bg-card;
+  }
+
+  .data-grid-header {
+    @apply bg-muted/50 border-b border-border;
+  }
+
+  .data-grid-row {
+    @apply border-b border-border last:border-b-0 transition-colors hover:bg-muted/30;
+  }
+
+  .data-grid-cell {
+    @apply px-4 py-3 text-sm;
+  }
+
+  /* Status badges */
+  .badge-success {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-warning;
+  }
+
+  .badge-error {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive/10 text-destructive;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Navigation link active state */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+    @apply text-muted-foreground hover:text-foreground hover:bg-muted/50;
+  }
+
+  .nav-link-active {
+    @apply bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary;
+  }
+
+  /* Form input styles */
+  .input-error {
+    @apply border-destructive focus-visible:ring-destructive;
+  }
+
+  /* Password strength meter */
+  .strength-meter {
+    @apply h-1.5 rounded-full bg-muted overflow-hidden;
+  }
+
+  .strength-weak {
+    @apply bg-destructive;
+    width: 25%;
+  }
+
+  .strength-fair {
+    @apply bg-warning;
+    width: 50%;
+  }
+
+  .strength-good {
+    @apply bg-accent;
+    width: 75%;
+  }
+
+  .strength-strong {
+    @apply bg-success;
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* RTL utilities */
+  .rtl-flip {
+    [dir="rtl"] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  /* Gradient text */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* تغيير لون شريط التحميل */
+#nprogress .bar {
+  background: #3b82f6 !important; /* لون أزرق جذاب مثلاً */
+  height: 3px !important;
+}
+
+/* إضافة ظل للشريط */
+#nprogress .peg {
+  box-shadow: 0 0 10px #3b82f6, 0 0 5px #3b82f6 !important;
+}

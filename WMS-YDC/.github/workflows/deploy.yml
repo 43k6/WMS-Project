@@ -1,0 +1,32 @@
+name: React Zero Downtime Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: npm install --prefer-offline
+
+      - name: Build Project
+        run: npm run build
+
+      # هنا نقوم بنسخ الملفات الجاهزة فقط إلى مجلد ثابت للـ IIS
+      - name: Update Production Folder
+        run: |
+          # إنشاء المجلد إذا لم يكن موجوداً
+          if (!(Test-Path "production-site")) { New-Item -ItemType Directory -Path "production-site" }
+          
+          # مسح محتويات مجلد الإنتاج القديم ونسخ الجديد في ثانية واحدة
+          # نستخدم robocopy لأنه أسرع وأكفأ في الويندوز
+          robocopy dist production-site /MIR /MT /R:0 /W:0
+          
+          # ملاحظة: robocopy يعطي exit code 1 عند النجاح، لذا نتجنب اعتبارها خطأ
+          if ($LastExitCode -le 1) { $global:LastExitCode = 0 }

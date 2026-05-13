@@ -1,0 +1,54 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    /* --- الإعدادات التي طلبتها (True) --- */
+
+    /* تفعيل التحقق الصارم من الأنواع بشكل عام */
+    "strict": true,
+
+    /* منع استخدام types غير معروفة تلقائياً (تجبرك على تحديد النوع) */
+    "noImplicitAny": true, 
+
+    /* ضمان التعامل الآمن مع القيم التي قد تكون null أو undefined */
+    "strictNullChecks": true,
+
+    /* منع ترك متغيرات معرفة داخل الدوال دون استخدامها */
+    "noUnusedParameters": true, 
+
+    /* منع ترك متغيرات محلية (Variables) دون استخدامها */
+    "noUnusedLocals": true, 
+
+    /* التأكد من أن أسماء الملفات في الـ import تطابق حالة الأحرف في النظام */
+    "forceConsistentCasingInFileNames": true,
+
+
+    /* --- باقي الإعدادات (False/Defaults) --- */
+
+    /* المسار الأساسي لحل أسماء الملفات */
+    "baseUrl": ".",
+    
+    /* اختصارات المسارات */
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    /* يسمح بوجود ملفات JavaScript داخل المشروع */
+    "allowJs": false, 
+
+    /* يتجاهل فحص ملفات المكتبات الخارجية لتسريع التشغيل */
+    "skipLibCheck": true,
+
+    /* عدم إجبار الدوال على إرجاع قيمة في كل المسارات */
+    "noImplicitReturns": false,
+
+    /* السماح بالانتقال بين حالات Switch بدون break */
+    "noFallthroughCasesInSwitch": false,
+
+    /* السماح بالوصول إلى خصائص الكلاسات بدون تحديد Public/Private (افتراضياً) */
+    "noImplicitThis": false
+  }
+}

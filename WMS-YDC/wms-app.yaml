@@ -1,0 +1,14 @@
+apiVersion: kappctrl.k14s.io/v1alpha1
+kind: App
+metadata:
+  name: wms-ydc-app
+  namespace: default
+spec:
+  fetch:
+    - github:
+        repository: nmtcode/WMS-YDC
+        ref: origin/main
+  template:
+    - ytt: {}
+  deploy:
+    - kapp: {}
