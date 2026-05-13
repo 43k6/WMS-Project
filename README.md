@@ -4,6 +4,7 @@ A comprehensive Warehouse Management System (WMS) built with a .NET Core backend
 
 Demo : http://wms-frontend.runasp.net/
 
+
 ## Features
 
 - **Inventory Management**: Track items, categories, units, and stock levels across multiple warehouses.
@@ -16,8 +17,7 @@ Demo : http://wms-frontend.runasp.net/
 ## Installation
 
 ### Prerequisites
-- .NET 6.0 or later
-- Node.js 16.x or later
+- .NET 8.0 
 - SQL Server or another supported database
 
 ### Backend Setup
@@ -64,6 +64,29 @@ The application will be available at `http://localhost:5173` for the frontend an
 - **Vite**: Build tool and development server
 - **Tailwind CSS**: Utility-first CSS framework
 - **Axios**: HTTP client for API requests
+
+## Architecture
+
+This project follows the **Clean Architecture** principles to ensure maintainability, testability, and separation of concerns. Clean Architecture emphasizes the independence of the business logic from external frameworks and details.
+
+### Backend Architecture Layers
+
+- **Domain Layer (WMS.Domain)**: Contains the core business entities, value objects, and domain interfaces. This layer is independent of any external frameworks and defines the business rules and logic.
+  
+- **Application Layer (WMS.Application)**: Implements application-specific logic, such as services, use cases, and DTOs. It orchestrates the domain objects and handles cross-cutting concerns like validation and mapping.
+
+- **Infrastructure Layer (WMS.Infrastructure)**: Provides implementations for external concerns, including data persistence (using Entity Framework Core), external APIs, and other infrastructure services. This layer depends on the Application and Domain layers.
+
+- **Presentation Layer (WMS.Presentation)**: Contains the API controllers, middleware, and configuration for the ASP.NET Core web application. It acts as the entry point for external requests and translates them into application commands.
+
+### Key Principles Applied
+
+- **Dependency Inversion**: Higher-level modules (Domain and Application) do not depend on lower-level modules (Infrastructure and Presentation). Instead, they depend on abstractions defined in the Domain layer.
+- **Separation of Concerns**: Each layer has a specific responsibility, making the codebase easier to maintain and test.
+- **Testability**: The architecture allows for easy unit testing of business logic without external dependencies.
+- **Framework Independence**: The core business logic is not tied to any specific framework, allowing for easier migrations or changes in the future.
+
+The frontend uses a component-based architecture with React, organized into reusable components, pages, and layouts for a modular and scalable UI.
 
 ## Folder Structure
 
